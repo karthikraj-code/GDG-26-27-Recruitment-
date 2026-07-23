@@ -64,7 +64,7 @@ const RegistrationForm = () => {
     phone: '',
     department: '',
     section: '',
-    year: 'Second Year',
+    yearOfStudy: '2nd Year',
     domains: [] as string[],
     skills: '',
     whyJoin: '',
@@ -347,6 +347,11 @@ const RegistrationForm = () => {
       errors.section = 'Please enter your section';
     }
 
+    // Validate year of study
+    if (!formData.yearOfStudy.trim()) {
+      errors.yearOfStudy = 'Please select your year of study';
+    }
+
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
       return;
@@ -381,7 +386,8 @@ const RegistrationForm = () => {
             phone: formData.phone,
             department: formData.department,
             section: formData.section || null,
-            year: formData.year,
+            year: formData.yearOfStudy,
+            year_of_study: formData.yearOfStudy,
             domains: formData.domains,
             skills: formData.skills,
             why_join: formData.whyJoin,
@@ -411,7 +417,7 @@ const RegistrationForm = () => {
         phone: '',
         department: '',
         section: '',
-        year: 'Second Year',
+        yearOfStudy: '2nd Year',
         domains: [],
         skills: '',
         whyJoin: '',
@@ -702,12 +708,31 @@ const RegistrationForm = () => {
               />
             </div>
 
-            {/* Year (pre-filled) */}
-            <div className="flex items-center gap-3 p-4 rounded-xl bg-primary/10 border border-primary/30">
-              <GraduationCap className="w-5 h-5 text-primary" />
-              <span className="font-body text-foreground">Year:</span>
-              <span className="font-display font-semibold text-primary">{formData.year}</span>
-              <span className="ml-auto font-mono text-xs text-primary/80">PRE-FILLED</span>
+            {/* Year of Study */}
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="space-y-2">
+                <label className="font-display font-semibold text-foreground">
+                  Year of Study <span className="text-destructive">*</span>
+                </label>
+                <select
+                  name="yearOfStudy"
+                  value={formData.yearOfStudy}
+                  onChange={handleInputChange}
+                  onBlur={handleBlur}
+                  className="w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none focus:border-primary"
+                >
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                </select>
+                {formErrors.yearOfStudy && (
+                  <p className="text-sm text-destructive">{formErrors.yearOfStudy}</p>
+                )}
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/10 p-4">
+                <GraduationCap className="h-5 w-5 text-primary" />
+                <span className="font-body text-foreground">Eligible for 2nd & 3rd year students</span>
+              </div>
             </div>
 
             {/* Domain Selection */}

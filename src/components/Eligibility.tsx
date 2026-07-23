@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle, Scan, Shield } from 'lucide-react';
 
 const requirements = [
-  { id: 1, text: 'Second-year student with a genuine interest in technology' },
+  { id: 1, text: '2nd or 3rd year student with a genuine interest in technology' },
   { id: 2, text: 'Willing to contribute to the campus tech community' },
   { id: 3, text: 'Ready to learn, collaborate, and lead with GDG' },
 ];
@@ -56,7 +56,7 @@ const Eligibility = () => {
             Verify your fit for the core team
           </h2>
           <p className="section-copy">
-            We look for enthusiastic students who are ready to learn, contribute, and grow with the community.
+            We look for enthusiastic 2nd and 3rd year students who are ready to learn, contribute, and grow with the community.
           </p>
         </motion.div>
 

@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS registrations (
   department TEXT NOT NULL,
   section TEXT,
   year TEXT NOT NULL DEFAULT 'Second Year',
+  year_of_study TEXT,
   domains TEXT[] NOT NULL, -- Array of selected domains
   skills TEXT NOT NULL,
   why_join TEXT NOT NULL,
@@ -17,6 +18,9 @@ CREATE TABLE IF NOT EXISTS registrations (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc', NOW()) NOT NULL
 );
+
+-- Optional: add a column to an existing table if you already created it before
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS year_of_study TEXT;
 
 -- Create an index on email for faster lookups
 CREATE INDEX IF NOT EXISTS idx_registrations_email ON registrations(email);
