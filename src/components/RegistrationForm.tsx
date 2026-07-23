@@ -721,8 +721,8 @@ const RegistrationForm = () => {
                   onBlur={handleBlur}
                   className="w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none focus:border-primary"
                 >
-                  <option value="2nd Year">2nd Year</option>
-                  <option value="3rd Year">3rd Year</option>
+                  <option value="2nd Year">2nd year</option>
+                  <option value="3rd Year">3rd year</option>
                 </select>
                 {formErrors.yearOfStudy && (
                   <p className="text-sm text-destructive">{formErrors.yearOfStudy}</p>
