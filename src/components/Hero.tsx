@@ -86,8 +86,8 @@ const Hero = () => {
               </div>
 
               <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-sm text-emerald-700">
-                <p className="font-semibold">Applications are now open</p>
-                <p className="mt-1">Join the team shaping the next wave of student tech events at KARE.</p>
+                <p className="font-semibold">Applications are currently closed</p>
+                <p className="mt-1">Please check back later or contact the team via the registration section.</p>
               </div>
             </div>
           </motion.div>

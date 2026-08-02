@@ -162,7 +162,7 @@ const RegistrationForm = () => {
     }));
   }, [selectedDomains]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     let processedValue = value;
 
@@ -213,7 +213,7 @@ const RegistrationForm = () => {
     }
   };
 
-  const handleBlur = async (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleBlur = async (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setTouchedFields((prev) => ({ ...prev, [name]: true }));
 
@@ -423,20 +423,21 @@ const RegistrationForm = () => {
         whyJoin: '',
         portfolio: '',
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error submitting form:', error);
       setIsSubmitting(false);
       
       toast({
         title: "Submission Failed",
-        description: error.message || "An error occurred while submitting your application. Please try again.",
+        description: error instanceof Error
+          ? error.message
+          : "An error occurred while submitting your application. Please try again.",
         variant: "destructive",
       });
     }
   };
 
-  // Registrations are now open; show the form instead of the closed notice.
-  const registrationsClosed = false;
+  const registrationsClosed = true;
 
   if (registrationsClosed) {
     return (
@@ -817,7 +818,7 @@ const RegistrationForm = () => {
                   value={formData.whyJoin}
                   onChange={handleInputChange}
                   required
-                  onBlur={(e) => handleBlur(e as any)}
+                  onBlur={handleBlur}
                   placeholder="Tell us about your motivation and what you hope to contribute..."
                   rows={4}
                   className={`w-full px-4 py-3 rounded-xl bg-input/50 border transition-all font-body text-foreground placeholder:text-muted-foreground resize-none outline-none ${
@@ -897,8 +898,8 @@ interface FormFieldProps {
   label: string;
   name: string;
   value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-  onBlur?: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
+  onBlur?: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
   placeholder?: string;
   type?: string;
   required?: boolean;
